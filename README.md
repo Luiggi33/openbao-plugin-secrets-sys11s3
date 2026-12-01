@@ -15,6 +15,24 @@ The OpenBao account name is the IAM S3 user name (3-62 chars, `^[a-z0-9]+(?:-[a-
         secret openbao-plugin-secrets-sys11s3
     bao secrets enable -path=sys11s3 openbao-plugin-secrets-sys11s3
 
+## Container image
+
+CI publishes a multi-arch (linux/amd64, linux/arm64) image to
+`ghcr.io/luiggi33/openbao-plugin-secrets-sys11s3`. Tags: `vX.Y.Z` (on git tags), `main`, and
+`sha-<commit>`. The digest is printed in each run's job summary. OpenBao can download it
+directly:
+
+```hcl
+plugin_directory = "/path/to/plugins"
+plugin_auto_download = true
+plugin "secret" "sys11s3" {
+  image = "ghcr.io/luiggi33/openbao-plugin-secrets-sys11s3:v0.1.0@sha256:<digest>"
+}
+```
+
+ghcr packages are private after the first push. Make the package public in the GitHub package
+settings, or give OpenBao registry credentials.
+
 ## Usage
 
     # config (secret is never returned; iam_url defaults to https://iam.apis.syseleven.de)
